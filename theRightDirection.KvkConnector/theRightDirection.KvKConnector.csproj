@@ -13,7 +13,7 @@
     <PackageProjectUrl>https://www.therightdirection.nl</PackageProjectUrl>
     <PackageIcon>tRD-icon-v-400.jpg</PackageIcon>
     <RepositoryUrl>https://www.therightdirection.nl</RepositoryUrl>
-    <Configurations>Debug;Release</Configurations>
+    <Configurations>Debug;Release;Kiril</Configurations>
   </PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">

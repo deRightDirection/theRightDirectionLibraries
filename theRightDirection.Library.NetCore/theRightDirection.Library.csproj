@@ -16,7 +16,7 @@
 	<RepositoryUrl>https://www.therightdirection.nl</RepositoryUrl>
 	<DebugType>none</DebugType>
 	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	<Configurations>Debug;Release</Configurations>
+	<Configurations>Debug;Release;Kiril</Configurations>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
@@ -24,6 +24,10 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0|AnyCPU'">
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Kiril|net10.0|AnyCPU'">
     <DebugType>full</DebugType>
   </PropertyGroup>
 

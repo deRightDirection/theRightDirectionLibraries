@@ -236,4 +236,14 @@ public static partial class Extensions
         var converted = new DateTime(1970, 1, 1, 0, 0, 0, 0);
         return converted.AddMilliseconds(unixTimeStamp);
     }
+
+    /// <summary>
+    /// convert a unix timestamp with milliseconds to a datetime-object
+    /// </summary>
+    public static DateTime TimeStampAsDateTime(this ulong unixTimeStamp)
+    {
+        var converted = new DateTime(1970, 1, 1, 0, 0, 0, 0);
+        return converted.AddMilliseconds(unixTimeStamp);
+    }
+
 }
