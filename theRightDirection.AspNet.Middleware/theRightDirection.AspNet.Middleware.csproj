@@ -17,7 +17,7 @@
 	  <RepositoryUrl>https://www.therightdirection.nl</RepositoryUrl>
 	  <DebugType>none</DebugType>
 	  <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-	  <Configurations>Debug;Release;Kiril</Configurations>  
+	  <Configurations>Debug;Release</Configurations>  
   </PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
