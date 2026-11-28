@@ -206,6 +206,7 @@ public static partial class Extensions
     /// <summary>
     /// encrypt a text
     /// </summary>
+    [Obsolete("05-10-2026 niet meer gebruiken maar NSec", true)]
     public static string Encrypt(this string plainText, string passPhrase)
     {
         if (string.IsNullOrEmpty(passPhrase))
@@ -244,6 +245,7 @@ public static partial class Extensions
         }
     }
 
+    [Obsolete("05-10-2026 niet meer gebruiken maar NSec")]
     public static string Decrypt(this string cipherText, string passPhrase)
     {
         if (string.IsNullOrEmpty(passPhrase))
@@ -264,33 +266,31 @@ public static partial class Extensions
         var aesKey = new byte[24];
         Buffer.BlockCopy(hash.ComputeHash(Encoding.UTF8.GetBytes(passPhrase)), 0, aesKey, 0, 24);
 
-        using (var aes = Aes.Create())
+        using var aes = Aes.Create();
+        if (aes == null)
         {
-            if (aes == null)
-                throw new ArgumentException("Parameter must not be null.", nameof(aes));
-
-            aes.Key = aesKey;
-
-            var iv = new byte[aes.IV.Length];
-            var ciphertext = new byte[buffer.Length - iv.Length];
-
-            Array.ConstrainedCopy(combined, 0, iv, 0, iv.Length);
-            Array.ConstrainedCopy(combined, iv.Length, ciphertext, 0, ciphertext.Length);
-
-            aes.IV = iv;
-
-            using (var decryptor = aes.CreateDecryptor(aes.Key, aes.IV))
-            using (var resultStream = new MemoryStream())
-            {
-                using (var aesStream = new CryptoStream(resultStream, decryptor, CryptoStreamMode.Write))
-                using (var plainStream = new MemoryStream(ciphertext))
-                {
-                    plainStream.CopyTo(aesStream);
-                }
-
-                return Encoding.UTF8.GetString(resultStream.ToArray());
-            }
+            throw new ArgumentException("Parameter must not be null.", nameof(aes));
         }
+
+        aes.Key = aesKey;
+
+        var iv = new byte[aes.IV.Length];
+        var ciphertext = new byte[buffer.Length - iv.Length];
+
+        Array.ConstrainedCopy(combined, 0, iv, 0, iv.Length);
+        Array.ConstrainedCopy(combined, iv.Length, ciphertext, 0, ciphertext.Length);
+
+        aes.IV = iv;
+
+        using var decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+        using var resultStream = new MemoryStream();
+        using (var aesStream = new CryptoStream(resultStream, decryptor, CryptoStreamMode.Write))
+        using (var plainStream = new MemoryStream(ciphertext))
+        {
+            plainStream.CopyTo(aesStream);
+        }
+
+        return Encoding.UTF8.GetString(resultStream.ToArray());
     }
 
     /// <summary>
