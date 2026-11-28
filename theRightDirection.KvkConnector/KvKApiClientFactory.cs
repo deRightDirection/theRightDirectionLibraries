@@ -7,7 +7,7 @@ internal class KvKApiClientFactory
 {
     internal static IKvKApiClient CreateKvKClient()
     {
-        return RestService.For<IKvKApiClient>(new HttpClient(new HttpLoggingService())
+        return RestService.ForGenerated<IKvKApiClient>(new HttpClient(new HttpLoggingService())
         {
             BaseAddress = new Uri("https://api.kvk.nl")
         });
