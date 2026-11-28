@@ -11,7 +11,7 @@ public class HttpLoggingServiceTest
     [Fact]
     public async Task GeocodeBagId()
     {
-        var geocoder = RestService.For<IPDOKGeocoder>(new HttpClient(new HttpLoggingService())
+        var geocoder = RestService.ForGenerated<IPDOKGeocoder>(new HttpClient(new HttpLoggingService())
         {
             BaseAddress = new Uri("https://api.pdok.nl/bzk/locatieserver/search/v3_1")
         });

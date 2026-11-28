@@ -2,13 +2,14 @@
 using theRightDirection.Http;
 
 namespace theRightDirection.PDOKGeocoder;
+
 public class Geocoder
 {
     private IPDOKGeocoder _geocoder;
 
     public Geocoder()
     {
-        _geocoder = RestService.For<IPDOKGeocoder>(new HttpClient(new HttpLoggingService())
+        _geocoder = RestService.ForGenerated<IPDOKGeocoder>(new HttpClient(new HttpLoggingService())
         {
             BaseAddress = new Uri("https://api.pdok.nl/bzk/locatieserver/search/v3_1")
         });
