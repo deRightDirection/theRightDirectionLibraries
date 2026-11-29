@@ -203,10 +203,27 @@ public static partial class Extensions
         return bytes;
     }
 
+
     /// <summary>
     /// encrypt a text
     /// </summary>
-    [Obsolete("05-10-2026 niet meer gebruiken maar NSec", true)]
+    public static string EncryptNSec(this string plainText, string passPhrase)
+    {
+        return null;
+        //var a = AeadAlgorithm.Aes256Gcm;
+        //using var k = new Key(a);
+        //var n = Utilities.RandomBytes[..a.NonceSize];
+        //var ad = Utilities.RandomBytes[..100];
+
+        //var data= Encoding.UTF8.GetBytes(plainText);
+        //var ciphertext = a.Encrypt(k, n, ad, data);
+        //return Convert.ToBase64String(ciphertext);
+    }
+
+    /// <summary>
+    /// encrypt a text
+    /// </summary>
+    [Obsolete("05-10-2026 niet meer gebruiken maar NSec, will be removed. Use EncryptNSec and that will be later renamed.")]
     public static string Encrypt(this string plainText, string passPhrase)
     {
         if (string.IsNullOrEmpty(passPhrase))

@@ -40,7 +40,7 @@
 		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.14" />
 		<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="11.0.0" />
 		<PackageReference Include="Refit" Version="17.0.0" />
-		<PackageReference Include="Serilog" Version="4.4.0" />
+		<PackageReference Include="Serilog" Version="4.4.1" />
 	</ItemGroup>
 	<ItemGroup>
 	  <ProjectReference Include="..\theRightDirection.Library.NetCore\theRightDirection.Library.csproj" />
